@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine</title>
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      position: relative;
+      text-align: center;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff4da6;
+      text-shadow: 0 0 8px #ff99cc, 0 0 18px #ff66b2;
+      animation: floatUp 8s linear infinite, shine 2s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes shine {
+      from { opacity: 0.7; }
+      to { opacity: 1; }
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+
+    .wrapper {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 420px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .box {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      animation: bounceIn 0.8s ease;
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      60% { transform: scale(1.05); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .question {
+      font-size: 28px;
+      color: #b30059;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    #yes {
+      font-size: 26px;
+      padding: 18px 45px;
+      background-color: #ff4d88;
+      color: white;
+      animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 12px #ff4d88; }
+      to { box-shadow: 0 0 30px #ff99bb; }
+    }
+
+    #no {
+      font-size: 20px;
+      padding: 10px 25px;
+      background-color: #e60026;
+      color: white;
+      position: absolute;
+      left: 60%;
+      top: 55%;
+      transition: left 0.35s ease, top 0.35s ease;
+      z-index: 3;
+    }
+
+    .gift-box {
+      margin-top: 20px;
+      background: white;
+      padding: 15px 35px;
+      border-radius: 15px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .gift-box:hover {
+      transform: scale(1.05);
+      background: #ffe6f0;
+    }
+
+    .letter-container {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+      flex-direction: column;
+    }
+
+    .letter {
+      width: 70%;
+      max-width: 600px;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+      text-align: left;
+      line-height: 1.6;
+      font-size: 18px;
+      min-height: 200px;
+      white-space: pre-wrap;
+      position: relative;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      background-color: #b30059;
+      animation: blink 1s infinite;
+      vertical-align: bottom;
+      margin-left: 2px;
+    }
+
+    .bear {
+      width: 200px;
+      margin-bottom: 15px;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+<script>
+  for (var i = 0; i < 20; i++) {
+    var h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "♥️";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (14 + Math.random() * 24) + "px";
+    h.style.animationDelay = Math.random() * 8 + "s";
+    document.body.appendChild(h);
+  }
+</script>
+
+<div class="wrapper">
+  <div class="box">
+    <div class="question">Will You Be My Valentine? 💝</div>
+  </div>
+
+  <div class="box">
+    <button id="yes" onclick="showLove()">Yes 💗</button>
+  </div>
+</div>
+
+<button id="no" onmouseover="moveNo()">No 😒</button>
+
+<script>
+  var fakeOut = true;
+
+  function moveNo() {
+    var noBtn = document.getElementById("no");
+
+    if (fakeOut) {
+      noBtn.style.left = "52%";
+      noBtn.style.top = "48%";
+      fakeOut = false;
+      return;
+    }
+
+    var x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    var y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  function showLove() {
+    document.body.innerHTML = `
+      <div class="letter-container">
+
+        <img src="teddy.gif" class="bear">
+
+        <div class="box">
+          <h1>Awwwww🥹</h1>
+          <p>I Knew You’d Say Yesss😭🫶🏻✨</p>
+        </div>
+
+        <div class="gift-box" onclick="showLetter()">
+          Now, Claim Your Gifts 💌
+        </div>
+
+      </div>
+    `;
+  }
+
+  function showLetter() {
+    document.body.innerHTML = `
+      <div class="letter-container">
+        <div class="letter" id="typedLetter"></div>
+      </div>
+    `;
+
+    const name = "Kristii"; // dynamic name
+    const text = `To ${name} 💖
+
+From the moment you walked into my life, everything became brighter.
+Your smile is my favorite sight, your voice is my favorite sound,
+and your happiness means everything to me.
+
+Thank you for choosing me. Thank you for loving me.
+I promise to always stand beside you, support you,
+and make you feel special every single day.
+
+You are my today, my tomorrow, and my forever. ❤️
+
+Forever Yours 💕`;
+
+    const typedLetter = document.getElementById("typedLetter");
+
+    let i = 0;
+    const speed = 40;
+
+    const cursor = document.createElement("span");
+    cursor.className = "cursor";
+    typedLetter.appendChild(cursor);
+
+    function typeWriter() {
+      if (i < text.length) {
+        cursor.insertAdjacentText("beforebegin", text.charAt(i) === "\n" ? "\n" : text.charAt(i));
+        i++;
+        // create floating hearts as we type!
+        if (i % 5 === 0) {
+          const heart = document.createElement("div");
+          heart.innerHTML = "💖";
+          heart.style.position = "fixed";
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.top = "100vh";
+          heart.style.fontSize = 20 + "px";
+          heart.style.animation = `floatUp 3s linear forwards`;
+          document.body.appendChild(heart);
+          setTimeout(() => document.body.removeChild(heart), 3000);
+        }
+        setTimeout(typeWriter, speed);
+      }
+    }
+
+    typeWriter();
+  }
+</script>
+
+</body>
+</html>
